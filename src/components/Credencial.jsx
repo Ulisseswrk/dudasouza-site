@@ -4,7 +4,6 @@ const WPP = 'https://wa.me/5511993165681?text=Ol%C3%A1!%20Vim%20pelo%20site%20do
 
 export default function Credencial() {
   const bgRef      = useReveal({ threshold: 0.08 })
-  const eyebrowRef = useReveal({ threshold: 0.12 })
   const titleRef   = useReveal({ threshold: 0.12 })
   const photosRef  = useReveal({ threshold: 0.1 })
 

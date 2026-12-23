@@ -26,21 +26,20 @@ export default function Footer() {
         className="wrap reveal"
         style={{ paddingTop: 'clamp(3.5rem, 7vw, 5.5rem)', paddingBottom: 'clamp(3.5rem, 7vw, 5.5rem)' }}
       >
-        <span id="contato" className="scroll-anchor" aria-hidden="true" />
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="flex flex-col items-center md:items-start order-1">
             <a href="#" className="flex items-baseline gap-0.5 hover:opacity-70 transition-opacity">
               <span className="text-[1.8rem] text-[#FF5E00] tracking-tighter" style={{ fontFamily: 'Anton, sans-serif' }}>DUDA</span>
               <span className="text-[1.8rem] text-white tracking-tighter" style={{ fontFamily: 'Anton, sans-serif' }}>SOUZA</span>
             </a>
-            <span className="text-[0.6rem] uppercase tracking-[0.3em] text-white/40 mt-[-5px]">
+            <span className="text-[0.6rem] uppercase tracking-[0.3em] text-white/40">
               Músico Profissional
             </span>
           </div>
 
           <div className="order-3 md:order-2">
             <p className="text-white/30 font-light tracking-wide text-center" style={{ fontSize: '0.8rem' }}>
-              © {year} Duda Souza <span className="mx-2 text-white/10">|</span> Todos os direitos reservados
+              © {year} Duda Souza <span className="text-white/10">|</span> Todos os direitos reservados
             </p>
           </div>
 

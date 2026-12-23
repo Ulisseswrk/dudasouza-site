@@ -13,28 +13,6 @@
 }
 .reveal.is-visible       { opacity: 1; transform: translateY(0); }
 
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-.reveal-left.is-visible  { opacity: 1; transform: translateX(0); }
-
-.reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-.reveal-right.is-visible { opacity: 1; transform: translateX(0); }
-
-/* Ref: bandanyx — fade + scale 0.97→1, 0.8s ease */
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.97) translateY(20px);
-  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
-}
-.reveal-scale.is-visible { opacity: 1; transform: scale(1) translateY(0); }
-
 /* Stagger — delay base 0.1s (dentro do ritmo 0.8s global) */
 .stagger > * {
   opacity: 0;
@@ -47,15 +25,6 @@
 .stagger.is-visible > *:nth-child(4) { opacity:1; transform:translateY(0); transition-delay:.3s; }
 .stagger.is-visible > *:nth-child(5) { opacity:1; transform:translateY(0); transition-delay:.4s; }
 .stagger.is-visible > *:nth-child(6) { opacity:1; transform:translateY(0); transition-delay:.5s; }
-
-/* Card hover — "Fast" ref bandanyx (~0.22s ease) */
-.card-hover {
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-.card-hover:hover {
-  transform: translateY(-6px) scale(1.015);
-  box-shadow: 0 20px 48px rgba(0,0,0,0.14);
-}
 
 /* Zoom da foto nos cards de Repertório — disparado pelo hover do card
    inteiro, porque a camada de conteúdo fica por cima da imagem */
@@ -72,14 +41,6 @@
 }
 .reveal-large.is-visible,
 .reveal.is-visible .reveal-large { opacity: 1; transform: translateY(0); }
-
-/* Parágrafo com delay maior — entrada defasada */
-.reveal-late {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.8s ease 0.5s, transform 0.8s ease 0.5s;
-}
-.reveal-late.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Clip reveal — texto sobe de baixo para cima (curtain effect) */
 .clip-reveal { overflow: hidden; }
@@ -108,20 +69,6 @@
 }
 .reveal-from-right.is-visible { opacity: 1; transform: translateX(0); }
 
-/* Quebra de linha forçada só em mobile ≤476px */
-.br-476 { display: none; }
-@media (max-width: 476px) { .br-476 { display: block; } }
-
-@media (max-width: 600px) {
-  .sobre-grid { grid-template-columns: 1fr !important; }
-}
-
-/* ─── Credencial bg pulse ────────────────────────────────── */
-@keyframes credencial-pulse {
-  0%, 100% { opacity: 1;    transform: scale(1);    }
-  50%       { opacity: 0.5; transform: scale(1.15); }
-}
-
 /* ─── Botão CTA "respirando" ─────────────────────────────── */
 @keyframes btn-breathe {
   0%, 100% { transform: scale(1);   }
@@ -144,7 +91,6 @@ html {
   --offset-repertorio:  125px;
   --offset-depoimentos: 170px;
   --offset-servicos:    140px;
-  --offset-contato:     140px;
 }
 
 /* Tablet */
@@ -154,7 +100,6 @@ html {
     --offset-repertorio:  140px;
     --offset-depoimentos: 260px;
     --offset-servicos:    155px;
-    --offset-contato:     155px;
   }
 }
 
@@ -165,7 +110,6 @@ html {
     --offset-repertorio:  150px;
     --offset-depoimentos: 150px;
     --offset-servicos:    165px;
-    --offset-contato:     165px;
   }
 }
 
@@ -173,7 +117,6 @@ html {
 #repertorio  { scroll-margin-top: var(--offset-repertorio); }
 #depoimentos { scroll-margin-top: var(--offset-depoimentos); }
 #servicos    { scroll-margin-top: var(--offset-servicos); }
-#contato     { scroll-margin-top: var(--offset-contato); }
 
 /* Marcador de âncora: fica exatamente onde o conteúdo visível
    começa (depois do padding interno da seção), para o link não
@@ -253,21 +196,6 @@ img, video { max-width: 100%; display: block; }
   display: block;
 }
 
-/* Label: subtítulos e nav */
-.label {
-  font-family: 'Oswald', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-weight: 600;
-}
-
-/* Body text padrão */
-.body-text {
-  font-size: clamp(0.94rem, 1.8vw, 1.05rem);
-  line-height: 1.85;
-  color: #6b7280; /* gray-500 */
-}
-
 /* ─── Hero ───────────────────────────────────────────────── */
 .hero-content { padding-top: 10rem; }
 @media (max-width: 767px) {
@@ -325,27 +253,13 @@ img, video { max-width: 100%; display: block; }
 .btn:hover  { transform: translateY(-1px); }
 .btn:active { transform: translateY(0);    }
 
-.btn-primary            { background: #FF5E00; color: #fff; border-color: #FF5E00; }
-.btn-primary:hover      { background: #CC4B00; border-color: #CC4B00; box-shadow: 0 6px 20px rgba(255,94,0,0.35); }
-
-.btn-outline-brand      { background: transparent; color: #FF5E00; border-color: #FF5E00; }
-.btn-outline-brand:hover{ background: #FF5E00; color: #fff; box-shadow: 0 6px 20px rgba(255,94,0,0.28); }
-
-.btn-outline-white      { background: transparent; color: #fff; border-color: rgba(255,255,255,0.65); }
-.btn-outline-white:hover{ background: #fff; color: #111; border-color: #fff; }
-
-.btn-wpp                { background: #25D366; color: #fff; border-color: #25D366; }
+.btn-wpp               { background: #25D366; color: #fff; border-color: #25D366; }
 .btn-wpp:hover          { background: #1fba59; border-color: #1fba59; box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
 
 /* ─── Espaçamento vertical de seções ────────────────────── */
 .section-py {
   padding-top:    clamp(4.5rem, 10vw, 7.5rem);
   padding-bottom: clamp(4.5rem, 10vw, 7.5rem);
-}
-
-.section-py-xl {
-  padding-top:    clamp(6.5rem, 16vw, 13rem);
-  padding-bottom: clamp(6.5rem, 16vw, 13rem);
 }
 
 /* Cabeçalho de seção (eyebrow + título + subtítulo) */
@@ -355,18 +269,6 @@ img, video { max-width: 100%; display: block; }
 }
 .section-header .eyebrow { margin-bottom: 1.25rem; }
 .section-header .title-section { margin-bottom: 1.25rem; }
-
-/* ─── Marquee ────────────────────────────────────────────── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-  display: flex;
-  white-space: nowrap;
-  will-change: transform;
-}
 
 /* ─── Divisor decorativo ─────────────────────────────────── */
 .divider-brand {
@@ -385,7 +287,6 @@ img, video { max-width: 100%; display: block; }
   .title-section { font-size: 1.5rem; }
   .title-card    { font-size: 1.3rem; }
   .eyebrow       { letter-spacing: 0.22em; font-size: 0.58rem; }
-  .body-text     { font-size: 0.88rem; }
 
   /* Botões — empilhados e largura total */
   .btn { padding: 0.9rem 1.5rem; font-size: 0.7rem; width: 100%; }
@@ -397,9 +298,5 @@ img, video { max-width: 100%; display: block; }
 
   /* Seções */
   .section-py    { padding-block: 3rem; }
-  .section-py-xl { padding-block: 4rem; }
   .section-header { margin-bottom: 2rem; }
-
-  /* Header — logo menor */
-  .font-\[Anton\] { font-size: 1.4rem !important; }
 }

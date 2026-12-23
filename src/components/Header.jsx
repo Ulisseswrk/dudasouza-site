@@ -66,12 +66,11 @@ export default function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-5 z-[100] py-5">
+    <header className="fixed inset-x-0 top-5 z-[100]">
       {scrolled && (
         <div className="pointer-events-none absolute inset-x-0 -top-5 -bottom-5 -z-10 bg-black/90 shadow-lg backdrop-blur-md" />
       )}
-      {/* Aumentado o padding horizontal aqui: px-10 no mobile */}
-      <div className="mx-auto flex w-full items-center justify-between px-10 sm:px-12 md:px-12 lg:px-16">
+      <div className="flex w-full items-center justify-between">
         
         {/* ESQUERDA */}
         <nav className="hidden flex-1 items-center justify-center gap-8 lg:flex lg:gap-12">
@@ -116,7 +115,7 @@ export default function Header() {
           ))}
 
           {/* Ícones sociais sem a divisória */}
-          <div className="ml-2 flex items-center gap-4 lg:ml-4">
+          <div className="flex items-center gap-4">
             <a
               href={IG}
               target="_blank"
@@ -139,8 +138,8 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Toggle do Menu Mobile - Adicionado pr-2 para empurrar um pouco mais para dentro */}
-        <div className="relative z-50 flex flex-1 justify-end pr-2 lg:hidden">
+        {/* Toggle do Menu Mobile */}
+        <div className="relative z-50 flex flex-1 justify-end lg:hidden">
           <button
             className="group flex h-12 w-12 items-center justify-center transition-all duration-300 focus:outline-none"
             onClick={() => setOpen((o) => !o)}
@@ -167,9 +166,9 @@ export default function Header() {
         </div>
       </div>
 
-      {/* OVERLAY Menu Mobile - Também atualizado para px-10 para alinhar perfeitamente */}
+      {/* OVERLAY Menu Mobile */}
       <div
-        className={`fixed inset-0 -z-10 flex h-[100dvh] w-full flex-col justify-center bg-black/98 px-10 transition-all duration-500 lg:hidden ${
+        className={`fixed inset-0 -z-10 flex h-[100dvh] w-full flex-col justify-center bg-black/98 transition-all duration-500 lg:hidden ${
           open ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
         }`}
       >
@@ -185,7 +184,7 @@ export default function Header() {
             </a>
           ))}
 
-          <div className="mt-8 flex items-center gap-8">
+          <div className="flex items-center gap-8">
             <a
               href={IG}
               target="_blank"
