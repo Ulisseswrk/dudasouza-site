@@ -57,6 +57,13 @@
   box-shadow: 0 20px 48px rgba(0,0,0,0.14);
 }
 
+/* Zoom da foto nos cards de Repertório — disparado pelo hover do card
+   inteiro, porque a camada de conteúdo fica por cima da imagem */
+.repertorio-img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) {
+  .group:hover .repertorio-img { transform: scale(1.06); }
+}
+
 /* Reveal grande — ativado quando container pai ganha is-visible */
 .reveal-large {
   opacity: 0;

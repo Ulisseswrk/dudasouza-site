@@ -120,14 +120,12 @@ export default function Repertorio() {
                 transition: `opacity 0.7s ease ${i * 0.15}s, transform 0.7s cubic-bezier(0.22,1,0.36,1) ${i * 0.15}s`,
               }}
             >
-              {/* Imagem de fundo */}
+              {/* Imagem de fundo — zoom no hover do card via .repertorio-img
+                  (o hover precisa vir do card: a camada de conteúdo cobre a imagem) */}
               <img
                 src={g.image}
                 alt={g.label}
-                className="absolute inset-0 w-full h-full object-cover"
-                style={{ transition: 'transform 0.7s cubic-bezier(0.22,1,0.36,1)' }}
-                onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.06)'}
-                onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                className="repertorio-img absolute inset-0 w-full h-full object-cover"
               />
 
               {/* Gradiente permanente */}
